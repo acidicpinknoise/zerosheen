@@ -1,0 +1,41 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build / packaging outputs
+build/
+dist/
+*.egg-info/
+*.spec
+
+# Audio files & temp memmap caches (keep repo lightweight!)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aiff
+*.f32
+zerosheen_cache_*/
+
+# Local user presets & reports
+*_Report.html
+*_Metrics.json
+.zerosheen_presets.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,28 @@
+name: DSP Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dsp-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install DSP test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy soundfile miniaudio lameenc
+
+      - name: Run Automated DSP Accuracy & Benchmark Suite
+        env:
+          PYTHONPATH: .
+        run: python tests/test_dsp_suite.py
