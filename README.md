@@ -1,5 +1,7 @@
 # ZeroSheen
 
+[![DSP Verification CI](https://github.com/acidicpinknoise/zerosheen/actions/workflows/ci.yml/badge.svg)](https://github.com/acidicpinknoise/zerosheen/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-cyan.svg)](LICENSE)
+
 **100% offline, native desktop AI audio artifact cleaner, multi-track stem mixer, and mastering workstation.**
 
 Built clean-room in Python + Qt 6 (`PySide6`) with C-accelerated NumPy/SciPy DSP and native Windows audio playback—zero browser overhead, zero cloud uploads, zero accounts, and zero giant multi-gigabyte model downloads.
@@ -60,10 +62,12 @@ Engineered to stay quiet and responsive on everyday laptops:
 
 ## Quick Start
 
-### Requirements
-- Python **3.11 – 3.14** (Windows 10/11 recommended; cross-platform Qt 6 + PortAudio compatible)
+### Option 1: Standalone Windows App (No Python Required)
+1. Download **`ZeroSheen-v1.0.0-Windows-x64.zip`** from the [Latest Release](https://github.com/acidicpinknoise/zerosheen/releases/latest).
+2. Extract the entire ZIP folder, then double-click **`ZeroSheen.exe`**.
+   *(First launch may show a Windows SmartScreen notice because this is an unsigned open-source app — click **More info → Run anyway**.)*
 
-### Install & Run
+### Option 2: Run From Source (Python 3.11 – 3.14)
 ```bash
 git clone https://github.com/acidicpinknoise/zerosheen.git
 cd zerosheen
@@ -79,6 +83,13 @@ python main.py
 ```
 
 On Windows, after setting up `.venv`, you can double-click **`Launch-ZeroSheen.vbs`** for a silent desktop launch (no console window) or **`Launch-ZeroSheen.bat`**.
+
+### Build the Standalone Windows `.exe` & `.zip` Locally
+```powershell
+pip install -r requirements.txt pyinstaller
+python packaging/build_windows.py
+```
+Outputs `dist/ZeroSheen/ZeroSheen.exe`, `dist/ZeroSheen-v1.0.0-Windows-x64.zip`, and its `.sha256` checksum.
 
 ---
 

@@ -17,6 +17,7 @@ build/
 dist/
 *.egg-info/
 *.spec
+!packaging/*.spec
 
 # Audio files & temp memmap caches (keep repo lightweight!)
 *.wav
