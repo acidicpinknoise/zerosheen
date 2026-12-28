@@ -25,4 +25,6 @@ jobs:
       - name: Run Automated DSP Accuracy & Benchmark Suite
         env:
           PYTHONPATH: .
+          PYTHONIOENCODING: utf-8
+          OPENBLAS_NUM_THREADS: "1"
         run: python tests/test_dsp_suite.py

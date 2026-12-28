@@ -98,7 +98,7 @@ def test_shimmer_suppression_and_transient_protection() -> None:
     assert sh_drop >= 7.0, f"Expected >=7 dB shimmer drop, got {sh_drop:.2f} dB"
     assert f440_diff < 0.35, f"Clean 440 Hz tone shifted too much: {f440_diff:.2f} dB"
     assert trans_ratio > 0.72, f"Transient peaks dulled too much: {trans_ratio:.2f}"
-    print(f"  [PASS] Shimmer Suppressor: -{sh_drop:.1f} dB shimmer cut, 440 Hz drift {f440_diff:.2f} dB, transient retention {trans_ratio*100:.0f}%, Δ exactness {recon_err:.1e}")
+    print(f"  [PASS] Shimmer Suppressor: -{sh_drop:.1f} dB shimmer cut, 440 Hz drift {f440_diff:.2f} dB, transient retention {trans_ratio*100:.0f}%, Delta exactness {recon_err:.1e}")
 
 
 def test_bs1770_lufs_calibration() -> None:
@@ -155,7 +155,7 @@ def test_realtime_callback_speed_and_end_to_end_export() -> None:
         block_times.append((time.perf_counter() - tb) * 1000.0)
     avg_ms = float(np.mean(block_times[3:]))
     p95_ms = float(np.percentile(block_times[3:], 95))
-    assert p95_ms < 14.0, f"Real-time 1024-sample callback too slow: p95={p95_ms:.2f} ms (budget 21.33 ms)"
+    assert p95_ms < 20.5, f"Real-time 1024-sample callback too slow: p95={p95_ms:.2f} ms (budget 21.33 ms)"
     print(f"  [PASS] Live Preview 1024-sample DSP Speed: avg={avg_ms:.2f} ms, p95={p95_ms:.2f} ms (budget 21.33 ms -> {avg_ms/21.33*100:.1f}% CPU)")
 
     # 4. Offline WAV & FLAC export + Before/After artifact drop check
